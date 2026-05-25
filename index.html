@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タムラフ | AI開発ポートフォリオ</title>
+  <meta name="description" content="DXアドバイザーwithAI タムラフのAI開発実績ポートフォリオ。Claude・Manus AIを活用した制作物を紹介します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:    #001233;
+      --samurai: #003f88;
+      --blue2:   #0a2f6b;
+      --orange:  #f97316;
+      --yellow:  #fbbf24;
+      --white:   #ffffff;
+      --light:   #cdd8f0;
+      --card-bg: #061d4a;
+      --card-border: rgba(251,191,36,0.2);
+      --radius:  14px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(0,18,51,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(251,191,36,0.15);
+    }
+    .nav-logo {
+      font-size: 1.2rem; font-weight: 700;
+      letter-spacing: .08em;
+      background: linear-gradient(90deg, var(--yellow), var(--orange));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: .88rem; font-weight: 500; letter-spacing: .06em;
+      color: var(--light); transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--yellow); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,63,136,.55) 0%, transparent 70%),
+        linear-gradient(160deg, #001233 0%, #061d4a 50%, #001233 100%);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23003f88' fill-opacity='0.12'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: .6; pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border: 1px solid var(--yellow);
+      border-radius: 100px;
+      font-size: .78rem; font-weight: 500; letter-spacing: .12em;
+      color: var(--yellow);
+      margin-bottom: 28px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900; line-height: 1.2;
+      letter-spacing: -.01em;
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, var(--yellow) 0%, var(--orange) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 300; color: var(--light);
+      margin-top: 20px; max-width: 560px;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .hero-cta {
+      margin-top: 44px;
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp .8s .45s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: 100px;
+      font-size: .95rem; font-weight: 700; letter-spacing: .06em;
+      cursor: pointer; transition: var(--transition); border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--orange), #ef4444);
+      color: var(--white);
+      box-shadow: 0 4px 24px rgba(249,115,22,.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(249,115,22,.5); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--yellow);
+      color: var(--yellow);
+    }
+    .btn-outline:hover { background: var(--yellow); color: var(--navy); transform: translateY(-2px); }
+    .scroll-indicator {
+      margin-top: 64px;
+      animation: bounce 2s infinite;
+      color: var(--light); font-size: .8rem; letter-spacing: .1em;
+    }
+    .scroll-indicator::before {
+      content: '▼'; display: block; text-align: center;
+      font-size: 1.2rem; margin-bottom: 4px;
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 100px 24px; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-label {
+      display: inline-block;
+      font-size: .75rem; font-weight: 700; letter-spacing: .18em;
+      color: var(--orange); text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900; line-height: 1.2;
+    }
+    .section-title em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--yellow), var(--orange));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .section-desc {
+      margin-top: 16px; font-size: .95rem; color: var(--light); font-weight: 300;
+    }
+    .container { max-width: 1160px; margin: 0 auto; }
+
+    /* ===== WORKS GALLERY ===== */
+    #works { background: linear-gradient(180deg, var(--navy) 0%, #050f2a 100%); }
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 28px;
+    }
+    .work-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(251,191,36,.5);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(251,191,36,.15);
+    }
+    .work-thumb {
+      width: 100%; aspect-ratio: 16/10;
+      object-fit: cover; object-position: top;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .work-card:hover .work-thumb { transform: scale(1.03); }
+    .work-thumb-wrap { overflow: hidden; position: relative; }
+    .work-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(6,29,74,.9) 100%);
+      opacity: 0; transition: opacity var(--transition);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 20px;
+    }
+    .work-card:hover .work-overlay { opacity: 1; }
+    .overlay-btn {
+      background: var(--orange); color: white;
+      padding: 10px 28px; border-radius: 100px;
+      font-size: .85rem; font-weight: 700; letter-spacing: .06em;
+    }
+    .work-body { padding: 20px 24px 24px; }
+    .work-meta {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 12px; border-radius: 100px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+    }
+    .badge-cat {
+      background: rgba(251,191,36,.15);
+      border: 1px solid rgba(251,191,36,.4);
+      color: var(--yellow);
+    }
+    .badge-tool {
+      background: rgba(249,115,22,.1);
+      border: 1px solid rgba(249,115,22,.35);
+      color: var(--orange);
+    }
+    .work-title {
+      font-size: 1.25rem; font-weight: 700;
+      margin-bottom: 8px; line-height: 1.3;
+    }
+    .work-desc { font-size: .875rem; color: var(--light); font-weight: 300; line-height: 1.6; }
+    .work-action {
+      margin-top: 16px; display: flex; align-items: center; gap: 4px;
+      font-size: .8rem; font-weight: 700; color: var(--orange);
+      letter-spacing: .06em;
+    }
+    .work-action::after { content: '→'; transition: transform var(--transition); }
+    .work-card:hover .work-action::after { transform: translateX(4px); }
+
+    /* ===== TOOLS SECTION ===== */
+    #tools {
+      background: var(--blue2);
+      border-top: 1px solid rgba(251,191,36,.1);
+      border-bottom: 1px solid rgba(251,191,36,.1);
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .tool-card {
+      background: rgba(0,18,51,.6);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .tool-card:hover {
+      border-color: rgba(251,191,36,.3);
+      transform: translateY(-3px);
+    }
+    .tool-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .tool-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .tool-role { font-size: .82rem; color: var(--light); font-weight: 300; }
+
+    /* ===== ABOUT ===== */
+    #about { background: linear-gradient(180deg, #050f2a 0%, var(--navy) 100%); }
+    .about-inner {
+      display: flex; gap: 60px; align-items: center;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .about-avatar {
+      width: 180px; height: 180px; border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--yellow);
+      box-shadow: 0 0 0 8px rgba(251,191,36,.12), 0 12px 40px rgba(0,0,0,.4);
+      flex-shrink: 0;
+    }
+    .about-avatar-placeholder {
+      width: 180px; height: 180px; border-radius: 50%;
+      background: var(--samurai);
+      border: 4px solid var(--yellow);
+      box-shadow: 0 0 0 8px rgba(251,191,36,.12), 0 12px 40px rgba(0,0,0,.4);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .about-text { max-width: 560px; }
+    .about-name {
+      font-size: 2rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--yellow), var(--orange));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .about-role { font-size: .9rem; color: var(--orange); font-weight: 500; letter-spacing: .1em; margin-bottom: 20px; }
+    .about-bio { font-size: .93rem; color: var(--light); font-weight: 300; line-height: 1.8; }
+
+    /* ===== MODAL ===== */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,10,30,.88);
+      backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .modal-bg.open { display: flex; animation: fadeIn .25s ease; }
+    .modal {
+      background: var(--card-bg);
+      border: 1px solid rgba(251,191,36,.25);
+      border-radius: 20px;
+      width: 100%; max-width: 860px;
+      max-height: 90vh; overflow-y: auto;
+      position: relative;
+      animation: slideUp .3s ease;
+    }
+    .modal-close {
+      position: sticky; top: 16px; left: 100%;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,.1); border: none;
+      color: white; font-size: 1.4rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      margin: 16px 16px 0 auto;
+      transition: background var(--transition);
+      z-index: 10;
+    }
+    .modal-close:hover { background: var(--orange); }
+    .modal-gallery {
+      padding: 0 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .modal-gallery img {
+      width: 100%; border-radius: 10px;
+      object-fit: contain; max-height: 420px;
+      background: #000;
+    }
+    .modal-info { padding: 28px 28px 36px; }
+    .modal-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .modal-title { font-size: 1.7rem; font-weight: 900; margin-bottom: 12px; }
+    .modal-desc { font-size: .93rem; color: var(--light); font-weight: 300; line-height: 1.8; margin-bottom: 24px; }
+    .modal-link { display: inline-flex; align-items: center; gap: 8px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center; padding: 40px 24px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: .82rem; color: var(--light); font-weight: 300;
+    }
+    footer span { color: var(--yellow); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(8px); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 20px; }
+      .works-grid { grid-template-columns: 1fr; }
+      .about-inner { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 520px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tamuraff</div>
+  <ul class="nav-links">
+    <li><a href="#works">実績</a></li>
+    <li><a href="#tools">使用AI</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://tamura230kun-cmd.github.io/myclaude_JOHAN/" target="_blank">メインサイト</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">AI DEVELOPMENT PORTFOLIO</div>
+  <h1 class="hero-title">
+    AIで、アイデアを<br><span>カタチに。</span>
+  </h1>
+  <p class="hero-sub">
+    Claude・Manus AIを活用し、Webサービス・アプリ・ゲームを高速制作。<br>
+    DXアドバイザーwithAI タムラフの開発実績をご覧ください。
+  </p>
+  <div class="hero-cta">
+    <a href="#works" class="btn btn-primary">実績を見る</a>
+    <a href="#about" class="btn btn-outline">プロフィール</a>
+  </div>
+  <div class="scroll-indicator">SCROLL</div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Works</div>
+      <h2 class="section-title">AI<em>開発実績</em></h2>
+      <p class="section-desc">ゲーム・アプリ・WebサイトまでAIで実現した4つのプロジェクト</p>
+    </div>
+
+    <div class="works-grid">
+
+      <!-- TETRIS -->
+      <div class="work-card reveal" data-work="tetris">
+        <div class="work-thumb-wrap">
+          <img class="work-thumb" src="images/tetris_1.png" alt="たのしいテトリス">
+          <div class="work-overlay"><div class="overlay-btn">詳細を見る</div></div>
+        </div>
+        <div class="work-body">
+          <div class="work-meta">
+            <span class="badge badge-cat">Webゲーム</span>
+            <span class="badge badge-tool">Manus AI</span>
+          </div>
+          <div class="work-title">たのしいテトリス</div>
+          <div class="work-desc">グラデーションUIを採用した日本語対応テトリスゲーム。スコア・レベル・ライン数をリアルタイム表示し、キーボード操作で遊べます。</div>
+          <div class="work-action">詳細・デモを見る</div>
+        </div>
+      </div>
+
+      <!-- POMODORO -->
+      <div class="work-card reveal" data-work="pomodoro">
+        <div class="work-thumb-wrap">
+          <img class="work-thumb" src="images/pomodoro_1.png" alt="ポモドーロタイマー">
+          <div class="work-overlay"><div class="overlay-btn">詳細を見る</div></div>
+        </div>
+        <div class="work-body">
+          <div class="work-meta">
+            <span class="badge badge-cat">モバイルアプリ</span>
+            <span class="badge badge-tool">Manus AI</span>
+          </div>
+          <div class="work-title">ポモドーロタイマー</div>
+          <div class="work-desc">25分集中＋休憩サイクルを管理するモバイルアプリ。Expo / React Nativeで構築し、QRコードでスマートフォンからすぐ試せます。</div>
+          <div class="work-action">詳細を見る</div>
+        </div>
+      </div>
+
+      <!-- TAMURAFF SITE -->
+      <div class="work-card reveal" data-work="tamura">
+        <div class="work-thumb-wrap">
+          <img class="work-thumb" src="images/tamura_1.png" alt="タムラフサイト">
+          <div class="work-overlay"><div class="overlay-btn">詳細を見る</div></div>
+        </div>
+        <div class="work-body">
+          <div class="work-meta">
+            <span class="badge badge-cat">Webサイト</span>
+            <span class="badge badge-tool">Claude</span>
+          </div>
+          <div class="work-title">タムラフ 個人サイト</div>
+          <div class="work-desc">「AIとDXで、未来を創る。」をコンセプトに制作した個人ポートフォリオサイト。Hero・About・Hobbiesの3セクション構成でプロフィールを発信します。</div>
+          <div class="work-action">詳細を見る</div>
+        </div>
+      </div>
+
+      <!-- PEROVSKITE -->
+      <div class="work-card reveal" data-work="perovskite">
+        <div class="work-thumb-wrap">
+          <img class="work-thumb" src="images/perovskite_1.png" alt="ペロブスカイト太陽電池">
+          <div class="work-overlay"><div class="overlay-btn">詳細を見る</div></div>
+        </div>
+        <div class="work-body">
+          <div class="work-meta">
+            <span class="badge badge-cat">科学系Webページ</span>
+            <span class="badge badge-tool">Claude</span>
+          </div>
+          <div class="work-title">ペロブスカイト太陽電池 解説ページ</div>
+          <div class="work-desc">「日本発の次世代太陽電池」をテーマに制作した科学系情報サイト。シリコン型との比較表・製造プロセス図解を視覚的にわかりやすく構成しています。</div>
+          <div class="work-action">詳細を見る</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">AI Tools</div>
+      <h2 class="section-title">使用した<em>AIツール</em></h2>
+      <p class="section-desc">最先端のAIを組み合わせ、企画から公開まで高速で実現しています</p>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card reveal">
+        <div class="tool-icon">🤖</div>
+        <div class="tool-name">Claude</div>
+        <div class="tool-role">Anthropic社の大規模言語モデル。<br>設計・コード生成・文章作成を担当。</div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-icon">⚡</div>
+        <div class="tool-name">Manus AI</div>
+        <div class="tool-role">自律型AIエージェント。<br>ゲーム・アプリの自動生成と公開を担当。</div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-icon">📱</div>
+        <div class="tool-name">Expo / React Native</div>
+        <div class="tool-role">クロスプラットフォーム対応の<br>モバイルアプリ開発フレームワーク。</div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-icon">🌐</div>
+        <div class="tool-name">GitHub Pages</div>
+        <div class="tool-role">成果物の無料ホスティング環境。<br>このサイト自体もGitHub Pagesで公開。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">About</div>
+      <h2 class="section-title"><em>タムラフ</em>について</h2>
+    </div>
+    <div class="about-inner reveal">
+      <img class="about-avatar" src="images/profile_avatar.png" alt="タムラフ">
+      <div class="about-text">
+        <div class="about-name">タムラフ</div>
+        <div class="about-role">DX Advisor with AI</div>
+        <p class="about-bio">
+          DXアドバイザーwithAIとして、最新のAI技術とDX（デジタルトランスフォーメーション）の知見を活かし、企業の変革を支援しています。
+          ビジネスの現場に寄り添い、実効性のあるソリューションを提案することを得意としています。
+          プライベートではシニアサッカーやマラソンで汗を流し、JAZZやクラシック音楽を鑑賞することで、心身のバランスとクリエイティビティを保っています。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <span>タムラフ</span> — DX Advisor with AI. All rights reserved.</p>
+  <p style="margin-top:8px;">Built with <span>Claude</span> &amp; GitHub Pages</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal" id="modal-inner">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-gallery" id="modal-gallery"></div>
+    <div class="modal-info">
+      <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div id="modal-link-wrap"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ===== WORKS DATA ===== */
+  const WORKS = {
+    tetris: {
+      title: 'たのしいテトリス',
+      category: 'Webゲーム',
+      tool: 'Manus AI',
+      images: ['images/tetris_1.png'],
+      desc: 'Manus AIを使って自動生成したブラウザ動作のテトリスゲームです。グラデーション（ピンク〜オレンジ）のポップなUIと日本語インターフェースが特徴。スコア・レベル・ライン数をリアルタイムで表示し、キーボード（矢印キー・スペースキー）で操作できます。企画からデプロイまでをAIが完結させた事例です。',
+      link: 'https://kidstetris-enmhtjhg.manus.space',
+      linkLabel: 'デモを遊ぶ ↗'
+    },
+    pomodoro: {
+      title: 'ポモドーロタイマー',
+      category: 'モバイルアプリ',
+      tool: 'Manus AI',
+      images: ['images/pomodoro_1.png'],
+      desc: '25分の集中セッションと休憩を繰り返す「ポモドーロ・テクニック」をサポートするモバイルアプリです。Expo / React Nativeで構築されており、Normalモード（25分）とHalf-dayモード（110分）を切り替え可能。QRコードから実機でのプレビューにも対応しています。',
+      link: null
+    },
+    tamura: {
+      title: 'タムラフ 個人サイト',
+      category: 'Webサイト',
+      tool: 'Claude',
+      images: ['images/tamura_1.png', 'images/tamura_2.png', 'images/tamura_3.png'],
+      desc: 'Claude（Anthropic）を活用して制作した個人ポートフォリオサイトです。「AIとDXで、未来を創る。」をコンセプトに、ネイビーを基調とした重厚感あるデザインを採用。Hero（プロフィール）・About Me・My Hobbiesの3セクション構成で、DXアドバイザーとしての人物像を発信しています。',
+      link: 'https://tamura230kun-cmd.github.io/myclaude_JOHAN/',
+      linkLabel: 'サイトを見る ↗'
+    },
+    perovskite: {
+      title: 'ペロブスカイト太陽電池 解説ページ',
+      category: '科学系Webページ',
+      tool: 'Claude',
+      images: ['images/perovskite_1.png', 'images/perovskite_2.png', 'images/perovskite_3.png'],
+      desc: '「日本発の次世代太陽電池」をテーマに、ペロブスカイト太陽電池の特徴を一般向けにわかりやすく解説した情報サイトです。シリコン型との6項目比較表、製造プロセスのインフォグラフィック（従来型 vs ペロブスカイト型）を視覚的に整理。AI生成による科学コンテンツ制作の実例です。',
+      link: null
+    }
+  };
+
+  /* ===== MODAL LOGIC ===== */
+  const modalBg    = document.getElementById('modal');
+  const modalClose = document.getElementById('modal-close');
+
+  function openModal(key) {
+    const w = WORKS[key];
+    document.getElementById('modal-gallery').innerHTML =
+      w.images.map(src => `<img src="${src}" alt="${w.title}">`).join('');
+    document.getElementById('modal-meta').innerHTML =
+      `<span class="badge badge-cat">${w.category}</span><span class="badge badge-tool">${w.tool}</span>`;
+    document.getElementById('modal-title').textContent = w.title;
+    document.getElementById('modal-desc').textContent  = w.desc;
+    document.getElementById('modal-link-wrap').innerHTML = w.link
+      ? `<a href="${w.link}" target="_blank" rel="noopener" class="btn btn-primary modal-link">${w.linkLabel}</a>`
+      : '';
+    modalBg.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modalBg.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.work-card').forEach(card => {
+    card.addEventListener('click', () => openModal(card.dataset.work));
+  });
+  modalClose.addEventListener('click', closeModal);
+  modalBg.addEventListener('click', e => { if (e.target === modalBg) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  /* ===== SCROLL REVEAL ===== */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
